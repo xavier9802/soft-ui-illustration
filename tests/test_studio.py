@@ -21,7 +21,7 @@ try:
   assert download.value.suggested_filename.endswith('.html')
   exported=Path(download.value.path()).read_text();assert '合规审查：暂未发现问题' in exported and '<style>' in exported
   # Independent exported HTML must not reuse the live Studio document or its ResizeObserver.
-  exported_page=page.context.new_page();exported_page.on('pageerror',lambda e:errors.append(str(e)))
+  exported_page=b.new_page(viewport={'width':1200,'height':900});exported_page.on('pageerror',lambda e:errors.append(str(e)))
   exported_page.set_content(exported);assert exported_page.locator('#art').get_by_text('合规审查：暂未发现问题').count()==1
   exported_page.close()
   with page.expect_download(timeout=120000) as download:page.locator('#png').click()
