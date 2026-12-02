@@ -1,5 +1,6 @@
 from pathlib import Path
-import shutil
+import shutil,io
+from PIL import Image
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 html=(ROOT/'studio/index.html').read_text()
@@ -38,6 +39,16 @@ with sync_playwright() as pw:
  assert page.evaluate('JSON.parse(document.querySelector("#propsjson").value).children[0].type')=='heading'
  page.locator('#undo').click();assert page.evaluate('JSON.parse(document.querySelector("#propsjson").value).children[0].type')=='text'
  page.locator('#redo').click();assert page.evaluate('JSON.parse(document.querySelector("#propsjson").value).children[0].type')=='heading'
+ page.locator('#new').click();page.locator('[data-add="thumbnail"]').click()
+ img=io.BytesIO();Image.new('RGB',(12,12),'#85abf7').save(img,format='PNG')
+ page.locator('#imagefile').set_input_files({'name':'fixture.png','mimeType':'image/png','buffer':img.getvalue()})
+ page.wait_for_function("document.querySelector('#art img')?.naturalWidth===12")
+ page.locator('#undo').click();assert page.locator('#art img').count()==0
+ page.locator('#redo').click();page.wait_for_function("document.querySelector('#art img')?.naturalWidth===12")
+ with page.expect_download() as dl:page.locator('#json').click()
+ config=Path(dl.value.path()).read_bytes();page.locator('#new').click()
+ page.locator('#file').set_input_files({'name':'fixture.json','mimeType':'application/json','buffer':config})
+ page.wait_for_function("document.querySelector('#art img')?.naturalWidth===12")
  assert not errors,errors
  b.close()
 print('PASS: offline Studio registry, search, add/edit/delete, theme, example load, JSON download')
