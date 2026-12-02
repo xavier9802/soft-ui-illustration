@@ -41,3 +41,7 @@ python tests/test_studio.py
 ## 验收状态
 
 见 `tests/QA.md`。自动化检查包括配置、画布尺寸、已标记区域溢出、浏览器错误；人工检查文字与关键组件遮挡、功能事实及视觉一致性不可省略。当前环境阻止浏览器访问本地 HTTP 服务，离线工作台测试和 CLI 渲染已验证，完整 HTTP 端到端测试需要在用户本地或 CI 环境运行。远端为私有仓库，RC1 首次提交包含可复现源码及脱敏案例配置。PNG、原图和视觉基准 PNG 保留在原 RC1 完整包中，不随此次源码提交；使用 batch_render.py 重新生成标准案例。CI 实际运行结果需另行核验。
+
+## RC2 布局和视觉复核
+
+运行 `python tests/test_render_api.py` 验证真实本地 HTTP API 的 1×、2×、4× PNG 输出及错误处理。`render-qa.json` 将报告图层超出画布的问题和图层交叠警告。图层交叠可能是有意设计，仍需人工检查文字是否被遮挡。使用 `python scripts/compare_visual.py /path/to/rc1/examples/aihys examples/aihys` 对比本地授权的 RC1 基准图与重新生成的案例；默认要求逐像素相同，可使用 `--max-changed` 设置容差（0–1）。字体、浏览器与系统环境需要一致。原基准图仍留在本地包，仓库不含真实患者素材。
