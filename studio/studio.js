@@ -31,8 +31,9 @@ props=function(){
   }
   const row=document.createElement('label');row.style.cssText='display:block;margin:6px 0;font-size:12px';row.textContent=label;let input;
   if(key==='state'||key==='direction'||key==='type'){input=document.createElement('select');const values=key==='state'?states:key==='direction'?['left','right']:Object.keys(reg);for(const val of new Set([String(v??''),...values])){const opt=document.createElement('option');opt.value=val;opt.textContent=key==='type'?(reg[val]?.label||val):val||'默认';input.append(opt)}input.value=String(v??'');}
+  else if(typeof v==='string'&&(key==='text'||key==='detail'||v.includes('\n'))){input=document.createElement('textarea');input.rows=2;input.value=v;input.style.minHeight='52px';}
   else{input=document.createElement('input');input.type=typeof v==='boolean'?'checkbox':typeof v==='number'?'number':'text';if(input.type==='checkbox')input.checked=v;else input.value=v??'';}
-  input.dataset.visualKey=String(key);input.style.cssText='display:block;width:'+(input.type==='checkbox'?'auto':'100%')+';margin-top:4px';input.onchange=()=>{parent[key]=input.type==='checkbox'?input.checked:input.type==='number'?Number(input.value):input.value;if(key==='type'&&reg[parent[key]]&&parent.props)parent.props=clone(reg[parent[key]].defaults);commit(key==='type')};row.append(input);box.append(row);
+  input.dataset.visualKey=String(key);input.style.display='block';input.style.width=input.type==='checkbox'?'auto':'100%';input.style.marginTop='4px';input.onchange=()=>{parent[key]=input.type==='checkbox'?input.checked:input.type==='number'?Number(input.value):input.value;if(key==='type'&&reg[parent[key]]&&parent.props)parent.props=clone(reg[parent[key]].defaults);commit(key==='type')};row.append(input);box.append(row);
  }
  for(const key of Object.keys(draft))edit(draft,key,host);const advanced=panel.querySelector('label[for="propsjson"]');panel.insertBefore(host,advanced);if(!Object.keys(draft).length){const p=document.createElement('p');p.textContent='该组件无内容属性，可调整位置和尺寸。';host.append(p)}
 };
