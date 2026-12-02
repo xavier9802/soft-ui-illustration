@@ -45,3 +45,7 @@ python tests/test_studio.py
 ## RC2 布局和视觉复核
 
 运行 `python tests/test_render_api.py` 验证真实本地 HTTP API 的 1×、2×、4× PNG 输出及错误处理。`render-qa.json` 将报告图层超出画布的问题和图层交叠警告。图层交叠可能是有意设计，仍需人工检查文字是否被遮挡。使用 `python scripts/compare_visual.py /path/to/rc1/examples/aihys examples/aihys` 对比本地授权的 RC1 基准图与重新生成的案例；默认要求逐像素相同，可使用 `--max-changed` 设置容差（0–1）。字体、浏览器与系统环境需要一致。原基准图仍留在本地包，仓库不含真实患者素材。
+
+## RC3 工作台与资产验收
+
+顶部撤销/重做保存最多 50 个文档快照（单栈约 24M 字符预算，至少保留一步），拖拽和缩放结束后记录。非输入框内支持 Ctrl/⌘+Z 与 Ctrl/⌘+Shift+Z、Ctrl/⌘+Y；文本输入框保留浏览器原生撤销。容器支持选择子组件类型并增删排序。历史仅保存在当前会话，保存/导出 JSON 仍是长期保存方式。新增默认内容是占位，须按真实截图修改。基准资产校验详见 `references/visual-baseline.md`。CI 固定 Ubuntu 24.04；最终 E2E 结果以实际 Actions 为准。
