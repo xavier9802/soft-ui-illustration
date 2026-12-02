@@ -22,3 +22,8 @@
 - 5 个案例及 4 个模板配置校验通过；5 个 PNG 重新生成 2400×1800，和 RC1 原包逐像素一致（每张 changed_fraction=0.0），无边界/溢出/浏览器错误；4 个原有交叠警告仍需人工复核。
 - 真实回环 HTTP 渲染 API 1×/2×/4×、非法倍率和跨站拒绝通过。
 - 本地真实 HTTP 浏览器 E2E 因 ERR_BLOCKED_BY_ADMINISTRATOR 阻塞；已扩展 CI 测试覆盖下载的 HTML 内容及独立渲染、PNG 尺寸、素材导入、LocalStorage 刷新恢复、JSON 往返。不能在实际 CI 通过前宣称这些浏览器端到端链路全部验收通过。
+
+## 正式发布前远端验收
+
+- Actions #38：Ubuntu 24.04 与 Chromium 安装通过；9 份配置、5 个 2400×1800 案例、离线 Studio、真实 HTTP API 均通过。浏览器 HTTP E2E 在最终 JS 错误检查失败：原 Studio 文档被 set_content 替换为导出 HTML 后，残留 ResizeObserver 访问已移除的 canvaswrap。
+- 修复：独立 HTML 在新页面测试，Studio 的 fit() 增加 DOM 存在性保护，不跳过错误检查。需复跑全部 CI；人工视觉及事实复核仍是独立门禁。
