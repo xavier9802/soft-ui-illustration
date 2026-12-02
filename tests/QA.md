@@ -27,3 +27,6 @@
 
 - Actions #38：Ubuntu 24.04 与 Chromium 安装通过；9 份配置、5 个 2400×1800 案例、离线 Studio、真实 HTTP API 均通过。浏览器 HTTP E2E 在最终 JS 错误检查失败：原 Studio 文档被 set_content 替换为导出 HTML 后，残留 ResizeObserver 访问已移除的 canvaswrap。
 - 修复：独立 HTML 在新页面测试，Studio 的 fit() 增加 DOM 存在性保护，不跳过错误检查。需复跑全部 CI；人工视觉及事实复核仍是独立门禁。
+
+- Actions #43：独立 HTML 测试尝试在 browser.new_page() 隐式创建的独占上下文中新增页面，Playwright 拒绝。改用 browser.new_page() 创建独立上下文；原 Studio 页面不再替换，所有断言保留。发布须以最新 CI 通过为准。
+- 对本地 5 张基准案例逐张视觉核对；诊疗卡片及箭头、处方卡片与审查结果的 4 处交叠属于预期层叠，未遮住关键文字。舌照为标明的素材占位，不代表真实患者照片。
