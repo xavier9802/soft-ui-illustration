@@ -1,0 +1,109 @@
+{
+  "title": "AI合理用药｜合规审查",
+  "theme": "blue",
+  "source": "2026-11-30 处方截图；用户确认 AI合理用药实际为合规审查",
+  "layers": [
+    {
+      "id": "rx",
+      "type": "card",
+      "x": 78,
+      "y": 174,
+      "w": 960,
+      "h": 392,
+      "z": 1,
+      "props": {
+        "title": "开处方 · 成药处方",
+        "children": [
+          {
+            "type": "prescription-table",
+            "props": {
+              "columns": [
+                {
+                  "label": "药品名称",
+                  "width": 28
+                },
+                {
+                  "label": "用法",
+                  "width": 11
+                },
+                {
+                  "label": "剂量",
+                  "width": 11
+                },
+                {
+                  "label": "频次",
+                  "width": 17
+                },
+                {
+                  "label": "疗程",
+                  "width": 10
+                },
+                {
+                  "label": "数量",
+                  "width": 10
+                },
+                {
+                  "label": "金额",
+                  "width": 13
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "text": "感冒灵颗粒",
+                    "detail": "10g*9袋"
+                  },
+                  "口服",
+                  "10 g",
+                  "每天3次",
+                  "3 天",
+                  "1 盒",
+                  "¥10.00"
+                ],
+                [
+                  {
+                    "text": "阿莫西林",
+                    "detail": "0.25g*20粒"
+                  },
+                  "口服",
+                  "0.5 g",
+                  "每6小时1次",
+                  "3 天",
+                  "1 盒",
+                  "¥20.00"
+                ]
+              ]
+            }
+          },
+          {
+            "type": "amount",
+            "props": {
+              "label": "处方总金额：",
+              "text": "¥30.00"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "review",
+      "type": "card",
+      "x": 214,
+      "y": 520,
+      "w": 690,
+      "h": 134,
+      "z": 2,
+      "props": {
+        "children": [
+          {
+            "type": "status",
+            "props": {
+              "text": "合规审查：暂未发现问题",
+              "state": "success"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

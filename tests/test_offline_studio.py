@@ -1,0 +1,26 @@
+from pathlib import Path
+import shutil
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+html=(ROOT/'studio/index.html').read_text()
+for p in ['design-system/tokens.css','components/components.css','studio/studio.css']:
+ href=p if p.startswith('studio/') else '../'+p
+ if p.startswith('studio/'):href='studio.css'
+ html=html.replace(f'<link rel="stylesheet" href="{href}">','<style>'+(ROOT/p).read_text()+'</style>')
+for href,p in [('../components/registry.js','components/registry.js'),('catalog.js','studio/catalog.js'),('studio.js','studio/studio.js')]:
+ html=html.replace(f'<script src="{href}"></script>','<script>'+(ROOT/p).read_text()+'</script>')
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which('chromium') or None,args=['--no-sandbox']);page=b.new_page(viewport={'width':1440,'height':960});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ page.set_content(html,wait_until='load');page.wait_for_selector('.tile');assert page.locator('.tile').count()==44
+ page.screenshot(path=str(ROOT/'tests/studio-preview.png'))
+ page.locator('#search').fill('状态');assert 0<page.locator('.tile').count()<44;page.locator('#search').fill('');page.locator('[data-add="highlight"]').click();assert page.locator('.layeritem').count()==3
+ page.locator('#propsjson').fill('{"text":"测试内容"}');page.locator('#apply').click();assert page.locator('#art').get_by_text('测试内容').count()==1
+ page.locator('#delete').click();assert page.locator('.layeritem').count()==2
+ page.locator('#theme').select_option('lavender');assert page.locator('#art .scene.lavender').count()==1
+ page.locator('#template').select_option('examples:3');assert page.locator('#art').get_by_text('合规审查：暂未发现问题').count()==1
+ # Verify actual DOM export and a real download without a server.
+ with page.expect_download() as dl:page.locator('#json').click()
+ assert dl.value.suggested_filename.endswith('.json')
+ assert not errors,errors
+ b.close()
+print('PASS: offline Studio registry, search, add/edit/delete, theme, example load, JSON download')

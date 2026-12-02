@@ -1,0 +1,125 @@
+{
+  "title": "AI舌诊 / 面诊",
+  "theme": "lavender",
+  "source": "2026-11-30 中医病历截图；用户确认主题",
+  "layers": [
+    {
+      "id": "photos",
+      "type": "card",
+      "x": 55,
+      "y": 200,
+      "w": 395,
+      "h": 435,
+      "z": 1,
+      "props": {
+        "title": "AI 舌诊 / 面诊",
+        "children": [
+          {
+            "type": "heading",
+            "props": {
+              "text": "面象"
+            }
+          },
+          {
+            "type": "upload",
+            "props": {
+              "text": "上传面照"
+            }
+          },
+          {
+            "type": "rule",
+            "props": {}
+          },
+          {
+            "type": "heading",
+            "props": {
+              "text": "舌象"
+            }
+          },
+          {
+            "type": "thumbnail",
+            "props": {
+              "text": "舌照（素材占位）",
+              "height": 105,
+              "icon": "image"
+            }
+          },
+          {
+            "type": "upload",
+            "props": {
+              "text": "上传舌照"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "record",
+      "type": "card",
+      "x": 478,
+      "y": 114,
+      "w": 582,
+      "h": 584,
+      "z": 2,
+      "props": {
+        "title": "中医病历",
+        "children": [
+          {
+            "type": "tabs",
+            "props": {
+              "items": [
+                "西医病历",
+                "中医病历"
+              ],
+              "active": 1
+            }
+          },
+          {
+            "type": "field",
+            "props": {
+              "label": "主诉",
+              "text": "食欲不振"
+            }
+          },
+          {
+            "type": "field",
+            "props": {
+              "label": "面象",
+              "text": "请输入面象",
+              "state": "muted"
+            }
+          },
+          {
+            "type": "field",
+            "props": {
+              "label": "舌象",
+              "text": "舌有齿痕，舌色暗",
+              "state": "highlight"
+            }
+          },
+          {
+            "type": "tag",
+            "props": {
+              "text": "舌淡白"
+            }
+          },
+          {
+            "type": "field",
+            "props": {
+              "label": "脉象",
+              "text": "请输入脉象",
+              "state": "muted"
+            }
+          },
+          {
+            "type": "field",
+            "props": {
+              "label": "中医诊断",
+              "text": ""
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "单功能聚焦",
+  "theme": "blue",
+  "source": "通用模板占位；须替换为真实依据",
+  "layers": [
+    {
+      "id": "card",
+      "type": "card",
+      "x": 125,
+      "y": 160,
+      "w": 866,
+      "h": 480,
+      "z": 1,
+      "props": {
+        "title": "功能模块",
+        "children": [
+          {
+            "type": "skeleton",
+            "props": {
+              "count": 4
+            }
+          },
+          {
+            "type": "highlight",
+            "props": {
+              "text": "核心内容占位"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

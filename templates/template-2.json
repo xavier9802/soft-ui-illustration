@@ -1,0 +1,54 @@
+{
+  "title": "双卡错位层叠",
+  "theme": "blue",
+  "source": "通用模板占位；须替换为真实依据",
+  "layers": [
+    {
+      "id": "base",
+      "type": "card",
+      "x": 75,
+      "y": 210,
+      "w": 650,
+      "h": 460,
+      "z": 1,
+      "props": {
+        "title": "基础界面",
+        "contentWidth": 465,
+        "children": [
+          {
+            "type": "skeleton",
+            "props": {
+              "count": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "front",
+      "type": "card",
+      "x": 580,
+      "y": 110,
+      "w": 465,
+      "h": 460,
+      "z": 2,
+      "props": {
+        "title": "重点模块",
+        "children": [
+          {
+            "type": "skeleton",
+            "props": {
+              "count": 4
+            }
+          },
+          {
+            "type": "highlight",
+            "props": {
+              "text": "核心内容占位"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

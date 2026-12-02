@@ -1,0 +1,47 @@
+{
+  "title": "输入与结果",
+  "theme": "blue",
+  "source": "通用模板占位；须替换为真实依据",
+  "layers": [
+    {
+      "id": "input",
+      "type": "document",
+      "x": 65,
+      "y": 180,
+      "w": 400,
+      "h": 460,
+      "z": 1,
+      "props": {
+        "title": "输入内容",
+        "children": [
+          {
+            "type": "skeleton",
+            "props": {
+              "count": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "output",
+      "type": "card",
+      "x": 560,
+      "y": 130,
+      "w": 490,
+      "h": 560,
+      "z": 1,
+      "props": {
+        "title": "结果内容",
+        "children": [
+          {
+            "type": "skeleton",
+            "props": {
+              "count": 5
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

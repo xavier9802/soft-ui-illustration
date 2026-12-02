@@ -1,0 +1,149 @@
+{
+  "title": "AI库存用药推荐",
+  "theme": "blue",
+  "source": "2026-11-30 库存及推荐采购截图；用户确认主题",
+  "layers": [
+    {
+      "id": "expiry",
+      "type": "metric",
+      "x": 62,
+      "y": 112,
+      "w": 305,
+      "h": 150,
+      "z": 1,
+      "props": {
+        "label": "近效期",
+        "value": "0",
+        "unit": "种",
+        "detail": "有效期≤30天"
+      }
+    },
+    {
+      "id": "short",
+      "type": "metric",
+      "x": 383,
+      "y": 112,
+      "w": 305,
+      "h": 150,
+      "z": 1,
+      "props": {
+        "label": "库存不足",
+        "value": "13",
+        "unit": "种",
+        "detail": "库存数量<安全库存",
+        "state": "danger"
+      }
+    },
+    {
+      "id": "purchase",
+      "type": "metric",
+      "x": 704,
+      "y": 92,
+      "w": 350,
+      "h": 190,
+      "z": 2,
+      "props": {
+        "label": "推荐采购",
+        "value": "14",
+        "unit": "种",
+        "detail": "基于销量及库存情况测算",
+        "state": "emphasis"
+      }
+    },
+    {
+      "id": "stock",
+      "type": "card",
+      "x": 62,
+      "y": 315,
+      "w": 992,
+      "h": 325,
+      "z": 1,
+      "props": {
+        "title": "",
+        "children": [
+          {
+            "type": "inventory-table",
+            "props": {
+              "columns": [
+                {
+                  "label": "药品名称",
+                  "width": 28
+                },
+                {
+                  "label": "可用库存",
+                  "width": 17
+                },
+                {
+                  "label": "预估可用",
+                  "width": 17
+                },
+                {
+                  "label": "预警类型",
+                  "width": 19
+                },
+                {
+                  "label": "推荐采购量",
+                  "width": 19
+                }
+              ],
+              "rows": [
+                [
+                  "白术",
+                  "1g",
+                  "5天",
+                  {
+                    "text": "库存不足",
+                    "state": "danger"
+                  },
+                  {
+                    "text": "2g",
+                    "state": "highlight"
+                  }
+                ],
+                [
+                  "阿莫西林胶囊",
+                  "0盒",
+                  "0天",
+                  {
+                    "text": "库存不足",
+                    "state": "danger"
+                  },
+                  {
+                    "text": "2盒",
+                    "state": "highlight"
+                  }
+                ],
+                [
+                  "补心片",
+                  "0盒",
+                  "0天",
+                  {
+                    "text": "库存不足",
+                    "state": "danger"
+                  },
+                  {
+                    "text": "1盒",
+                    "state": "highlight"
+                  }
+                ],
+                [
+                  "氨茶碱片",
+                  "0瓶",
+                  "0天",
+                  {
+                    "text": "库存不足",
+                    "state": "danger"
+                  },
+                  {
+                    "text": "184瓶",
+                    "state": "highlight"
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

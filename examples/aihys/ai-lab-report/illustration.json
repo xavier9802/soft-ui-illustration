@@ -1,0 +1,133 @@
+{
+  "title": "AI检验报告解读",
+  "theme": "blue",
+  "source": "2026-11-30 辅助检查区域截图",
+  "layers": [
+    {
+      "id": "report",
+      "type": "document",
+      "x": 62,
+      "y": 175,
+      "w": 410,
+      "h": 430,
+      "z": 1,
+      "props": {
+        "title": "医学检验报告",
+        "children": [
+          {
+            "type": "note",
+            "props": {
+              "text": "报告时间：2026-11-30 08:20"
+            }
+          },
+          {
+            "type": "report-table",
+            "props": {
+              "columns": [
+                {
+                  "label": "检验项目",
+                  "width": 64
+                },
+                {
+                  "label": "结果",
+                  "width": 36
+                }
+              ],
+              "rows": [
+                [
+                  "血红蛋白 HGB",
+                  "92 g/L"
+                ],
+                [
+                  "红细胞压积 HCT",
+                  "30.7 %"
+                ],
+                [
+                  "平均红细胞体积",
+                  "74.9 fL"
+                ],
+                [
+                  "血清铁蛋白 SF",
+                  "6.2 μg/L"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "record",
+      "type": "card",
+      "x": 495,
+      "y": 85,
+      "w": 560,
+      "h": 680,
+      "z": 2,
+      "props": {
+        "title": "写病历",
+        "children": [
+          {
+            "type": "tabs",
+            "props": {
+              "items": [
+                "病历",
+                "处方",
+                "健康调理"
+              ],
+              "active": 0
+            }
+          },
+          {
+            "type": "heading",
+            "props": {
+              "text": "辅助检查"
+            }
+          },
+          {
+            "type": "highlight",
+            "props": {
+              "text": "医学检验报告单报告显示："
+            }
+          },
+          {
+            "type": "form",
+            "props": {
+              "fields": [
+                {
+                  "label": "HGB",
+                  "text": "92 g/L"
+                },
+                {
+                  "label": "MCV",
+                  "text": "74.9 fL"
+                },
+                {
+                  "label": "SF",
+                  "text": "6.2 μg/L"
+                },
+                {
+                  "label": "TSAT",
+                  "text": "6.3 %"
+                }
+              ]
+            }
+          },
+          {
+            "type": "icon",
+            "props": {
+              "icon": "file",
+              "text": "检验报告附件"
+            }
+          },
+          {
+            "type": "action",
+            "props": {
+              "text": "AI解读"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
