@@ -7,7 +7,7 @@ for p in ['design-system/tokens.css','components/components.css','studio/studio.
  href=p if p.startswith('studio/') else '../'+p
  if p.startswith('studio/'):href='studio.css'
  html=html.replace(f'<link rel="stylesheet" href="{href}">','<style>'+(ROOT/p).read_text()+'</style>')
-for href,p in [('../components/registry.js','components/registry.js'),('catalog.js','studio/catalog.js'),('studio.js','studio/studio.js')]:
+for href,p in [('../components/registry.js','components/registry.js'),('catalog.js','studio/catalog.js'),('studio.js','studio/studio.js'),('rc3.js','studio/rc3.js')]:
  html=html.replace(f'<script src="{href}"></script>','<script>'+(ROOT/p).read_text()+'</script>')
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium') or None,args=['--no-sandbox']);page=b.new_page(viewport={'width':1440,'height':960});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -17,6 +17,8 @@ with sync_playwright() as pw:
  page.locator('#visual-props [data-visual-key="text"]').fill('可视化编辑')
  page.locator('#visual-props [data-visual-key="text"]').press('Tab')
  assert page.locator('#art').get_by_text('可视化编辑').count()==1
+ page.locator('#undo').click();assert page.locator('#art').get_by_text('重点内容').count()==1
+ page.locator('#redo').click();assert page.locator('#art').get_by_text('可视化编辑').count()==1
  # Drag and resize a real layer on the scaled canvas.
  layer=page.locator('#art .layer.selected-outline');before=layer.evaluate('(e)=>({x:parseFloat(e.style.left),w:parseFloat(e.style.width)})');r=layer.bounding_box()
  page.mouse.move(r['x']+20,r['y']+20);page.mouse.down();page.mouse.move(r['x']+55,r['y']+20,steps=4);page.mouse.up()
@@ -30,6 +32,12 @@ with sync_playwright() as pw:
  # Verify actual DOM export and a real download without a server.
  with page.expect_download() as dl:page.locator('#json').click()
  assert dl.value.suggested_filename.endswith('.json')
+ page.locator('#new').click();page.locator('[data-add="card"]').click()
+ page.locator('[data-child-type]').select_option('heading');page.locator('[data-add-child]').click()
+ page.locator('[data-array="children"][data-index="1"][data-order="-1"]').click()
+ assert page.evaluate('JSON.parse(document.querySelector("#propsjson").value).children[0].type')=='heading'
+ page.locator('#undo').click();assert page.evaluate('JSON.parse(document.querySelector("#propsjson").value).children[0].type')=='text'
+ page.locator('#redo').click();assert page.evaluate('JSON.parse(document.querySelector("#propsjson").value).children[0].type')=='heading'
  assert not errors,errors
  b.close()
 print('PASS: offline Studio registry, search, add/edit/delete, theme, example load, JSON download')
