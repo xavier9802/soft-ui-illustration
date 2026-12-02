@@ -14,6 +14,15 @@ with sync_playwright() as pw:
  page.set_content(html,wait_until='load');page.wait_for_selector('.tile');assert page.locator('.tile').count()==44
  page.screenshot(path=str(ROOT/'tests/studio-preview.png'))
  page.locator('#search').fill('状态');assert 0<page.locator('.tile').count()<44;page.locator('#search').fill('');page.locator('[data-add="highlight"]').click();assert page.locator('.layeritem').count()==3
+ page.locator('#visual-props [data-visual-key="text"]').fill('可视化编辑')
+ page.locator('#visual-props [data-visual-key="text"]').press('Tab')
+ assert page.locator('#art').get_by_text('可视化编辑').count()==1
+ # Drag and resize a real layer on the scaled canvas.
+ layer=page.locator('#art .layer.selected-outline');before=layer.evaluate('(e)=>({x:parseFloat(e.style.left),w:parseFloat(e.style.width)})');r=layer.bounding_box()
+ page.mouse.move(r['x']+20,r['y']+20);page.mouse.down();page.mouse.move(r['x']+55,r['y']+20,steps=4);page.mouse.up()
+ assert layer.evaluate('(e)=>parseFloat(e.style.left)')>before['x']
+ h=layer.locator('.resize-handle').bounding_box();page.mouse.move(h['x']+h['width']/2,h['y']+h['height']/2);page.mouse.down();page.mouse.move(h['x']+h['width']/2+25,h['y']+h['height']/2+15,steps=4);page.mouse.up()
+ assert layer.evaluate('(e)=>parseFloat(e.style.width)')>before['w']
  page.locator('#propsjson').fill('{"text":"测试内容"}');page.locator('#apply').click();assert page.locator('#art').get_by_text('测试内容').count()==1
  page.locator('#delete').click();assert page.locator('.layeritem').count()==2
  page.locator('#theme').select_option('lavender');assert page.locator('#art .scene.lavender').count()==1
