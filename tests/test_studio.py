@@ -20,8 +20,10 @@ try:
   with page.expect_download() as download:page.locator('#html').click()
   assert download.value.suggested_filename.endswith('.html')
   exported=Path(download.value.path()).read_text();assert '合规审查：暂未发现问题' in exported and '<style>' in exported
-  page.set_content(exported);assert page.locator('#art').get_by_text('合规审查：暂未发现问题').count()==1
-  page.goto('http://127.0.0.1:18765/studio/');page.locator('#template').select_option('examples:3')
+  # Independent exported HTML must not reuse the live Studio document or its ResizeObserver.
+  exported_page=page.context.new_page();exported_page.on('pageerror',lambda e:errors.append(str(e)))
+  exported_page.set_content(exported);assert exported_page.locator('#art').get_by_text('合规审查：暂未发现问题').count()==1
+  exported_page.close()
   with page.expect_download(timeout=120000) as download:page.locator('#png').click()
   assert Image.open(download.value.path()).size==(2400,1800)
   page.locator('#new').click();page.locator('[data-add="thumbnail"]').click()
