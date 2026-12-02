@@ -5,9 +5,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: soft-ui-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +26,7 @@ jobs:
       - run: python scripts/validate.py examples/aihys/*/illustration.json templates/*.json
       - run: python scripts/batch_render.py
       - run: python tests/test_offline_studio.py
+      - run: python tests/test_render_api.py
       - run: python tests/test_studio.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -32,3 +36,30 @@ jobs:
             examples/aihys/*/illustration.png
             examples/aihys/*/render-qa.json
             tests/studio-preview.png
+
+  release-v2:
+    name: Publish private V2.0.0 release
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release once after successful main CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat VERSION)" = '2.0.0' || exit 0
+          tag=v2.0.0
+          if gh release view "$tag" --json tagName --jq .tagName >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+            exit 0
+          fi
+          existing=$(git ls-remote --tags origin "refs/tags/$tag")
+          if [[ -n "$existing" ]]; then
+            [[ "${existing%%$'\t'*}" == "$GITHUB_SHA" ]] || { echo 'Existing tag targets a different commit; refusing to overwrite.'; exit 1; }
+          fi
+          gh release create "$tag" --target "$GITHUB_SHA" --title 'Soft UI Feature Illustration V2.0.0' --notes-file RELEASE_NOTES.md

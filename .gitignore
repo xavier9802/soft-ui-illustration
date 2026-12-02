@@ -5,3 +5,10 @@ __pycache__/
 output/
 local-assets/
 .env
+
+# Local golden assets and generated renders (not source).
+references/visual-baseline.png
+examples/aihys/*/illustration.png
+examples/aihys/*/illustration.html
+examples/aihys/*/render-qa.json
+tests/studio-preview.png
